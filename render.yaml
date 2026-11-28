@@ -1,17 +1,24 @@
 services:
   - type: web
     name: my-dairy-backend
-    runtime: node
+    runtime: docker
     region: singapore
-    rootDir: backend
-    buildCommand: npm install
-    startCommand: npm start
+    plan: free
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /api/health
     envVars:
-      - key: NODE_ENV
-        value: production
+      - key: PORT
+        value: "5000"
       - key: SUPABASE_URL
         sync: false
-      - key: SUPABASE_ANON_KEY
+      - key: SUPABASE_SERVICE_KEY
         sync: false
       - key: JWT_SECRET
         sync: false
+      - key: JWT_EXPIRES_IN
+        value: "7d"
+      - key: CORS_ORIGIN
+        value: "*"
+      - key: AMCU_ENABLED
+        value: "false"
