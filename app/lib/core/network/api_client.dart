@@ -1,5 +1,5 @@
 import 'dart:convert';
-import 'package:flutter/foundation.dart';
+import 'dart:typed_data';
 import 'package:http/http.dart' as http;
 import '../storage/local_storage.dart';
 
@@ -18,8 +18,7 @@ class ApiClient {
 
   static String get defaultBaseUrl {
     if (_envApiUrl.isNotEmpty) return _envApiUrl;
-    if (kIsWeb) return 'http://localhost:5000/api';
-    return 'http://10.0.2.2:5000/api';
+    return 'https://my-dairy-backend.onrender.com/api';
   }
 
   Future<String> getBaseUrl() async {
